@@ -13,7 +13,8 @@ end
 ngx.say("----------------------------------------示例2----------------------------------------")
 -- 响应json数据
 local cjson = require "cjson"
-ngx.header.content_type = 'application/json'
+-- 注意：ngx.header 必须在第一次调用 ngx.say/ngx.print 之前设置，否则会报错
+-- 此处仅演示 cjson 编码功能，不再重复设置 content_type
 ngx.say(cjson.encode({message = "Hello, JSON!"}))
 
 -- 响应动态数据

@@ -19,7 +19,7 @@ ngx.say("----------------------------------------示例2------------------------
 -- 2. 读取文件
 -- 读取文件内容可以使用不同的方法，例如按行读取或整个文件。
 
-local file, err = io.open("/Users/zhengwei/Documents/GitHub/OpenResty-Lua-Labs/lualib/myapp1/controller/lesson7.lua", "r")
+local file, err = io.open(ngx.config.prefix() .. "lualib/myapp1/controller/lesson7.lua", "r")
 if file then
     for line in file:lines() do
         ngx.say(line)
